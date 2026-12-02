@@ -95,4 +95,23 @@ public abstract class ConfigurationSaver implements PluginProvider {
             return true;
         }, executor);
     }
+
+    /**
+     * Represents the result of a configuration operation. Sometimes a boolean isn't enough to accurately describe
+     * a result, so this will just make it easier.
+     */
+    public enum Result {
+        /**
+         * The operation completed, but some parts of it were unsuccessful or had a different result than expected.
+         */
+        PARTIAL,
+        /**
+         * The operation completed successfully.
+         */
+        SUCCESS,
+        /**
+         * The operation failed.
+         */
+        FAILURE
+    }
 }

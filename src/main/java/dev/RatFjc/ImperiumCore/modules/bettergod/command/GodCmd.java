@@ -1,7 +1,7 @@
 package dev.RatFjc.ImperiumCore.modules.bettergod.command;
 
 import dev.RatFjc.ImperiumCore.extras.ExperimentController;
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.modules.bettergod.InvincibilityBuilder;
 import dev.RatFjc.ImperiumCore.modules.bettergod.data.Context;
 import dev.RatFjc.ImperiumCore.utility.PlayerUtil;

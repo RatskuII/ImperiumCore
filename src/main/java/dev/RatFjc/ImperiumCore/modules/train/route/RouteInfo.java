@@ -1,6 +1,6 @@
 package dev.RatFjc.ImperiumCore.modules.train.route;
 
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.extras.hooks.TCHook;
 import dev.RatFjc.ImperiumCore.utility.TextUtil;
 import org.bukkit.command.Command;
@@ -19,8 +19,6 @@ import java.util.List;
  * access to a train.
  */
 public class RouteInfo implements TabExecutor, CommandInterface {
-
-    private final String permission = "imperium.routes.lookup";
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {

@@ -78,6 +78,10 @@ commands:
     usage: /region-info
 
 permissions:
+  imperium.*:
+    description: Admin permission that provides all perms. Use with caution.
+    default: op
+
   imperium.mail.player:
     default: true
   imperium.mail.reminder:
@@ -104,3 +108,7 @@ permissions:
   imperium.region.info:
     description: Allows viewing basic info of current region
     default: true
+
+  imperium.extra.no-boss:
+    description: Denies a player from using boss eggs.
+    default: false

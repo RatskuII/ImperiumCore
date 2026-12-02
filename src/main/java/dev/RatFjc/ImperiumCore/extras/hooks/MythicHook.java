@@ -1,5 +1,6 @@
 package dev.RatFjc.ImperiumCore.extras.hooks;
 
+import io.lumine.mythic.api.mobs.MobManager;
 import io.lumine.mythic.bukkit.MythicBukkit;
 
 public class MythicHook {
@@ -9,4 +10,6 @@ public class MythicHook {
     public static boolean enabled() {
         return mythic != null && mythic.isEnabled();
     }
+
+    public static MobManager mythicMobManager = mythic.getMobManager();
 }

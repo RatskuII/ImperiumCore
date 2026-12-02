@@ -1,7 +1,7 @@
 package dev.RatFjc.ImperiumCore.modules.hexsigns;
 
 import dev.RatFjc.ImperiumCore.extras.pairing.Pair;
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.utility.DataUtil;
 import dev.RatFjc.ImperiumCore.utility.TextUtil;
 import net.kyori.adventure.text.Component;

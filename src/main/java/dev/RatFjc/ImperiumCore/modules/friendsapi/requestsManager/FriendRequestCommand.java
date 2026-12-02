@@ -1,6 +1,6 @@
 package dev.RatFjc.ImperiumCore.modules.friendsapi.requestsManager;
 
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.init.FriendsAPI;
 import dev.RatFjc.ImperiumCore.modules.friendsapi.Friend;
 import dev.RatFjc.ImperiumCore.modules.friendsapi.User;

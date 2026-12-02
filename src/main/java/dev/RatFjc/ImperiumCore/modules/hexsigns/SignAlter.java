@@ -1,28 +1,28 @@
 package dev.RatFjc.ImperiumCore.modules.hexsigns;
 
-import dev.RatFjc.ImperiumCore.extras.multithreading.Threader;
 import dev.RatFjc.ImperiumCore.extras.pairing.Pair;
-import dev.RatFjc.ImperiumCore.utility.DataUtil;
+import dev.RatFjc.ImperiumCore.init.HexSigns;
+import dev.RatFjc.ImperiumCore.utility.LogUtil;
 import dev.RatFjc.ImperiumCore.utility.TextUtil;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.*;
 import net.md_5.bungee.api.ChatColor;
-import org.bukkit.Color;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.SignChangeEvent;
 
 import java.util.*;
-import java.util.concurrent.CompletableFuture;
+import java.util.logging.Level;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.awt.Color;
 
 public class SignAlter extends AbstractTagHolder implements Listener {
 
-    private final Pattern pattern = Pattern.compile("#[a-fA-F0-9]");
+    private final Pattern pattern = Pattern.compile("&([g-i])");
     private final Pattern compPattern = Pattern.compile("(?i)&([0-9a-ik-or])|(#[0-9a-f]{6})");
 
     @EventHandler
@@ -48,11 +48,14 @@ public class SignAlter extends AbstractTagHolder implements Listener {
             String in = TextUtil.fromComponent(original);
             Component out;
             try {
-                out = TextUtil.legacy(buildLegacyColorString(in));
+                out = TextUtil.legacySection(buildLegacyColorString(in));
             } catch (Exception e) {
+                LogUtil.log("Error while piping string through legacy component section: " + e.getMessage(), new HexSigns(), Level.WARNING, false);
+                LogUtil.log("Using plaintext instead...", new HexSigns(), Level.WARNING, false);
                 out = TextUtil.plainComponent(buildLegacyColorString(in));
             }
-            event.line(i, out);
+            Component result = TextUtil.legacyAmpersand(out);
+            event.line(i, result);
         }
     }
 
@@ -60,7 +63,7 @@ public class SignAlter extends AbstractTagHolder implements Listener {
     public void onMessage(AsyncChatEvent event) {
 
         Component message = event.message();
-        Component result = TextUtil.legacy(message);
+        Component result = TextUtil.legacyAmpersand(message);
         event.message(result);
 
     }
@@ -175,18 +178,38 @@ public class SignAlter extends AbstractTagHolder implements Listener {
 
     // LEGACY METHODS
 
+    // im gonna try to use java.awt.Color to parse the ChatColor thing instead of the string itself
+    // hopefully that works
+    @SuppressWarnings("deprecation")
     private String buildLegacyColorString(String text) {
-        text = register(text, "#6A4439", "&g"); // Brown
-        text = register(text, "#7582AE", "&h"); // Light-ish blue
-        text = register(text, "#D6D39A", "&i"); // Beige
+        Map<String, Color> colorMap = Map.of(
+                "&g", new Color(0x6A4439),
+                "&h", new Color(0x7582AE),
+                "&i", new Color(0xD6D39A)
+        );
 
         Matcher matcher = pattern.matcher(text);
         StringBuilder out = new StringBuilder();
         while (matcher.find()) {
+            // NEW
+
             String parsed = matcher.group();
             try {
-                matcher.appendReplacement(out, Matcher.quoteReplacement(ChatColor.of(parsed).toString()));
-            } catch (Exception ignored) {
+
+                // Check if the specific pattern is stored in the map
+                Color color = colorMap.get(parsed);
+
+                if (color != null) {
+                    // Put the color in front if it's available
+                    matcher.appendReplacement(out, Matcher.quoteReplacement(ChatColor.of(color).toString()));
+                } else {
+                    // If it's not available, then some other pattern was used, likely a default mojang legacy color
+                    // let bukkit figure it out
+                    LogUtil.debug("Color null/not found, switching to default colors", new HexSigns());
+                    matcher.appendReplacement(out, Matcher.quoteReplacement(ChatColor.of(parsed).toString()));
+                }
+            } catch (Exception exception) {
+                LogUtil.log("Could not match this color (error below): " + exception.getMessage(), new HexSigns(), Level.WARNING, false);
                 matcher.appendReplacement(out, Matcher.quoteReplacement(parsed));
             }
         }

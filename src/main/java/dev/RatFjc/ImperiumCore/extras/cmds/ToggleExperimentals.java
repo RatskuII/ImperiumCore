@@ -1,7 +1,7 @@
 package dev.RatFjc.ImperiumCore.extras.cmds;
 
 import dev.RatFjc.ImperiumCore.extras.ExperimentController;
-import dev.RatFjc.ImperiumCore.utility.TextUtil;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;

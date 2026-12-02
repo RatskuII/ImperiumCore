@@ -1,6 +1,6 @@
 package dev.RatFjc.ImperiumCore.modules.claimfly;
 
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.extras.hooks.GPHook;
 import dev.RatFjc.ImperiumCore.utility.TextUtil;
 import org.bukkit.command.Command;

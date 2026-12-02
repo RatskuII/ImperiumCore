@@ -5,13 +5,12 @@ import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
-import net.royawesome.jlibnoise.module.combiner.Min;
 import org.bukkit.ChatColor;
 
+import java.util.Collection;
 import java.util.List;
 
 public class TextUtil extends Utility {
@@ -34,12 +33,16 @@ public class TextUtil extends Utility {
         return toMiniMessage(fromComponent(component), resolvers);
     }
 
-    public static Component legacy(Component component) {
-        return legacy(fromComponent(component));
+    public static Component legacyAmpersand(Component component) {
+        return legacyAmpersand(fromComponent(component));
     }
 
-    public static Component legacy(String input) {
+    public static Component legacyAmpersand(String input) {
         return LegacyComponentSerializer.legacyAmpersand().deserialize(input);
+    }
+
+    public static Component legacySection(String input) {
+        return LegacyComponentSerializer.legacySection().deserialize(input);
     }
 
     public static Component color(String data, TextColor color) {
@@ -87,6 +90,10 @@ public class TextUtil extends Utility {
 
     public static void sendMessage(Audience audience, List<String> messages) {
         for (String message : messages) sendMessage(audience, message);
+    }
+
+    public static void sendMessage(Collection<? extends Audience> members, String... messages) {
+        for (Audience audience : members) sendMessage(audience, messages);
     }
 
     public static void announce(String message) {

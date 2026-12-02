@@ -1,15 +1,17 @@
 package dev.RatFjc.ImperiumCore.modules.afk.conf;
 
 import dev.RatFjc.ImperiumCore.ConfigurationSaver;
+import dev.RatFjc.ImperiumCore.extras.configure.Reloadable;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
 
-public class TimerConfiguration extends ConfigurationSaver {
+public class TimerConfiguration extends ConfigurationSaver implements Reloadable {
 
     private static final File file = new File(plugin.getDataFolder(), "afk.yml");
 
-    private static final FileConfiguration config = build(file);
+    private static FileConfiguration config = build(file);
 
     @Override
     public File file() {
@@ -41,5 +43,10 @@ public class TimerConfiguration extends ConfigurationSaver {
             return true;
         }
         return config.getBoolean("allowKick");
+    }
+
+    @Override
+    public void reload() {
+        config = YamlConfiguration.loadConfiguration(file);
     }
 }

@@ -1,7 +1,7 @@
 package dev.RatFjc.ImperiumCore.modules.lastdeath.command;
 
 import dev.RatFjc.ImperiumCore.PluginProvider;
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.utility.BukkitUtil;
 import dev.RatFjc.ImperiumCore.utility.PlayerUtil;
 import org.bukkit.Bukkit;

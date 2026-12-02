@@ -1,7 +1,7 @@
 package dev.RatFjc.ImperiumCore.modules.train.configuration;
 
 import dev.RatFjc.ImperiumCore.ConfigurationSaver;
-import dev.RatFjc.ImperiumCore.extras.Reloadable;
+import dev.RatFjc.ImperiumCore.extras.configure.Reloadable;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 

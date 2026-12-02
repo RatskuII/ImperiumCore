@@ -1,4 +1,4 @@
-package dev.RatFjc.ImperiumCore.extras;
+package dev.RatFjc.ImperiumCore.extras.configure;
 
 import dev.RatFjc.ImperiumCore.ImperiumCore;
 

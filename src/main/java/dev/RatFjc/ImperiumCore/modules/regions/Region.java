@@ -2,7 +2,6 @@ package dev.RatFjc.ImperiumCore.modules.regions;
 
 import dev.RatFjc.ImperiumCore.extras.multithreading.Threader;
 import dev.RatFjc.ImperiumCore.extras.pairing.Pair;
-import dev.RatFjc.ImperiumCore.init.Regions;
 import dev.RatFjc.ImperiumCore.utility.DataUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -11,7 +10,6 @@ import org.bukkit.entity.Entity;
 
 import java.util.Random;
 import java.util.UUID;
-import java.util.Vector;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -119,7 +117,7 @@ public abstract class Region {
         int y = world().getHighestBlockYAt((int) pos0, (int) pos1);
         Location location = new Location(world(), pos0, y, pos1);
         CompletableFuture<E> futureResult = world().getChunkAtAsync(location).thenApply(fn -> spawn(location, mob, null));
-        return DataUtil.getOrNull(Threader.supplyFuture(() -> futureResult), null, 3);
+        return DataUtil.getOrElse(Threader.supplyFuture(() -> futureResult), null, 3);
     }
 
     @Override

@@ -1,7 +1,8 @@
 package dev.RatFjc.ImperiumCore.modules.regions.cmd;
 
 import dev.RatFjc.ImperiumCore.PluginProvider;
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.RestrictedCommand;
 import dev.RatFjc.ImperiumCore.modules.regions.Region;
 import dev.RatFjc.ImperiumCore.modules.regions.RegionProperty;
 import dev.RatFjc.ImperiumCore.modules.regions.config.RegionBuilder;
@@ -13,16 +14,15 @@ import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-public class CurrentRegionCmd implements TabExecutor, CommandInterface, PluginProvider {
-
-    private final String permission = "imperium.region.info";
+public class CurrentRegionCmd implements TabExecutor, CommandInterface, PluginProvider, RestrictedCommand {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if (!sender.hasPermission(permission)) return noPermission(sender);
+        if (!hasPermission(sender)) return noPermission(sender);
         if (!(sender instanceof Player player)) return playerOnly(sender);
         if (args.length > 0) return badArguments(player, "No arguments expected.");
 
@@ -41,5 +41,10 @@ public class CurrentRegionCmd implements TabExecutor, CommandInterface, PluginPr
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
         return List.of();
+    }
+
+    @Override
+    public @NonNull String permission() {
+        return "imperium.region.info";
     }
 }

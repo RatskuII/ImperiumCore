@@ -3,14 +3,14 @@ package dev.RatFjc.ImperiumCore.extras.cmds;
 import dev.RatFjc.ImperiumCore.ConfigurationSaver;
 import dev.RatFjc.ImperiumCore.ImperiumCore;
 import dev.RatFjc.ImperiumCore.PluginProvider;
-import dev.RatFjc.ImperiumCore.extras.Reloadable;
+import dev.RatFjc.ImperiumCore.extras.configure.Reloadable;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.utility.DataUtil;
 import dev.RatFjc.ImperiumCore.utility.LogUtil;
 import dev.RatFjc.ImperiumCore.utility.TextUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

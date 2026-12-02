@@ -13,9 +13,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.function.BooleanSupplier;
-import java.util.function.Consumer;
-import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -175,6 +172,18 @@ public final class DataUtil {
         return null;
     }
 
+    /**
+     * Collects an array of pairs and puts them into a {@link Map}
+     * @param pairs The pairs to be collected
+     * @return A new Map containing all the pairs
+     */
+    @SafeVarargs
+    public static <K, V> Map<K, V> fromPairs(Pair<K, V>... pairs) {
+        Map<K, V> out = new HashMap<>();
+        for (Pair<K, V> pair : pairs) out.put(pair.key(), pair.value());
+        return out;
+    }
+
     public static <K, V> Map.Entry<K, V> getLast(Map<K, V> map) {
         int last = map.size() - 1;
         return getPosition(map, last);
@@ -249,7 +258,7 @@ public final class DataUtil {
      * @return A result, or the default if no result is available
      * @param <C> The result's type
      */
-    public static <C> @Nullable C getOrNull(CompletableFuture<C> future, @Nullable C def) {
+    public static <C> @Nullable C getOrElse(CompletableFuture<C> future, @Nullable C def) {
         try {
             return future.get();
         } catch (InterruptedException | ExecutionException e) {
@@ -267,18 +276,12 @@ public final class DataUtil {
      * @return A result, or the default if no result is available
      * @param <C> The result's type
      */
-    public static <C> @Nullable C getOrNull(CompletableFuture<C> future, @Nullable C def, long timeout) {
+    public static <C> @Nullable C getOrElse(CompletableFuture<C> future, @Nullable C def, long timeout) {
         try {
             return future.get(timeout, TimeUnit.SECONDS);
         } catch (InterruptedException | ExecutionException | TimeoutException e) {
             LogUtil.log("The async task provided could not be completed: " + e);
             return def;
         }
-    }
-
-    public static CompletableFuture<Void> whileTimeout(Supplier<Boolean> condition, Runnable task, long seconds) {
-        return CompletableFuture.runAsync(() -> {
-            while(condition.get()) task.run();
-        }).orTimeout(seconds, TimeUnit.SECONDS);
     }
 }

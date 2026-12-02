@@ -7,7 +7,7 @@ import dev.RatFjc.ImperiumCore.modules.playerwarp.data.Cache;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.data.WarpType;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.data.WarpUser;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.database.Database;
-import dev.RatFjc.ImperiumCore.extras.HeadDatabase;
+import dev.RatFjc.ImperiumCore.extras.configure.HeadDatabase;
 import dev.RatFjc.ImperiumCore.utility.DataUtil;
 import dev.RatFjc.ImperiumCore.utility.LogUtil;
 import org.bukkit.Bukkit;

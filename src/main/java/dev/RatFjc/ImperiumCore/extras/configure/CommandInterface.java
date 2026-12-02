@@ -1,10 +1,7 @@
-package dev.RatFjc.ImperiumCore.extras.cmds;
+package dev.RatFjc.ImperiumCore.extras.configure;
 
 import dev.RatFjc.ImperiumCore.utility.TextUtil;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
-
-import java.util.List;
 
 /**
  * A simple interface that holds common operations for commands.

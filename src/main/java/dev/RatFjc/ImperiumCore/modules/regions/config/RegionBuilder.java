@@ -1,7 +1,7 @@
 package dev.RatFjc.ImperiumCore.modules.regions.config;
 
 import dev.RatFjc.ImperiumCore.ConfigurationSaver;
-import dev.RatFjc.ImperiumCore.extras.Reloadable;
+import dev.RatFjc.ImperiumCore.extras.configure.Reloadable;
 import dev.RatFjc.ImperiumCore.extras.pairing.Pair;
 import dev.RatFjc.ImperiumCore.init.Regions;
 import dev.RatFjc.ImperiumCore.modules.regions.Region;
@@ -42,7 +42,7 @@ public class RegionBuilder extends ConfigurationSaver implements Reloadable {
     }
 
     @Override
-    protected void set() {
+    protected synchronized void set() {
         if (config != null) config.setComments("regions.", List.of("This file controls available region zones.", "Don't modify this unless you know what you're doing."));
         regionEntry(new Region0());
         regionEntry(new Region1());
@@ -59,14 +59,18 @@ public class RegionBuilder extends ConfigurationSaver implements Reloadable {
      * @param region The region to be saved
      * @return Whether the operation was successful
      */
-    public static synchronized boolean regionEntry(Region region) {
+    public static synchronized Result regionEntry(Region region) {
         if (config == null) {
             nullFail("Configuration unavailable");
-            return false;
+            return Result.FAILURE;
         }
         RegionProperty property = region.properties();
 
         String path = "regions." + property.name() + ".";
+
+        // Don't reassign the value if it's already present
+        ConfigurationSection validate = config.getConfigurationSection(path);
+        if (validate != null) return Result.PARTIAL;
 
         config.set(path + "world", region.world().getName());
         config.set(path + "lowerBound", region.bounds().key());
@@ -81,8 +85,8 @@ public class RegionBuilder extends ConfigurationSaver implements Reloadable {
         config.set(path + "localDiffOffset", property.localDiffOffset());
         config.set(path + "acidity", property.acidity());
 
-        Boolean result = DataUtil.getOrNull(save(file, config, null), false);
-        return result != null && result;
+        Boolean result = DataUtil.getOrElse(save(file, config, null), false);
+        return result != null && result ? Result.SUCCESS : Result.FAILURE;
     }
 
     /**
@@ -227,7 +231,6 @@ public class RegionBuilder extends ConfigurationSaver implements Reloadable {
 
 
     // UNNATURAL MOBS LIST
-
     public static List<? extends Class<? extends LivingEntity>> mobSelection() {
         String path = "unnaturals.";
         List<String> results = config.getStringList(path);

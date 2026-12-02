@@ -2,6 +2,7 @@ package dev.RatFjc.ImperiumCore;
 
 import dev.RatFjc.ImperiumCore.extras.cmds.CoreReload;
 import dev.RatFjc.ImperiumCore.extras.cmds.ToggleExperimentals;
+import dev.RatFjc.ImperiumCore.extras.listener.MMRestrictor;
 import dev.RatFjc.ImperiumCore.extras.listener.OnByDefault;
 import dev.RatFjc.ImperiumCore.extras.multithreading.AsyncModule;
 import dev.RatFjc.ImperiumCore.init.*;
@@ -75,6 +76,7 @@ public final class ImperiumCore extends JavaPlugin {
         BukkitUtil.registerCommand(new CoreReload(), "core-reload");
         BukkitUtil.registerCommand(new ToggleExperimentals(), "allow-experiments");
         BukkitUtil.registerEvent(new OnByDefault());
+        BukkitUtil.registerEvent(new MMRestrictor());
     }
 
     @Override

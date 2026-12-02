@@ -1,6 +1,6 @@
 package dev.RatFjc.ImperiumCore.modules.bosslevelsystem.command;
 
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.modules.bosslevelsystem.BossProfile;
 import dev.RatFjc.ImperiumCore.modules.bosslevelsystem.stats.BossLevel;
 import dev.RatFjc.ImperiumCore.utility.PlayerUtil;

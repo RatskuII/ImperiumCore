@@ -1,6 +1,6 @@
 package dev.RatFjc.ImperiumCore.modules.lastdeath.command;
 
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.modules.lastdeath.DeathStore;
 import dev.RatFjc.ImperiumCore.utility.TextUtil;
 import org.bukkit.Location;

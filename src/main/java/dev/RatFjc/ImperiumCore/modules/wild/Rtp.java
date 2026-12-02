@@ -4,7 +4,7 @@ import dev.RatFjc.ImperiumCore.ConfigurationSaver;
 import dev.RatFjc.ImperiumCore.PluginProvider;
 import dev.RatFjc.ImperiumCore.extras.hooks.GPHook;
 import dev.RatFjc.ImperiumCore.extras.pairing.Pair;
-import dev.RatFjc.ImperiumCore.extras.cmds.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
 import dev.RatFjc.ImperiumCore.extras.pairing.Trio;
 import dev.RatFjc.ImperiumCore.init.Wild;
 import dev.RatFjc.ImperiumCore.utility.BukkitUtil;
@@ -144,7 +144,7 @@ public class Rtp extends ConfigurationSaver implements TabExecutor, CommandInter
 
         // Try to pick a location first
         CompletableFuture<Location> prereqs = CompletableFuture.supplyAsync(() -> {
-            Location result = DataUtil.getOrNull(pickedLocation, null);
+            Location result = DataUtil.getOrElse(pickedLocation, null);
             if (result == null) return null;
 
             final BlockState blockState = result.getBlock().getState(true);
@@ -153,7 +153,7 @@ public class Rtp extends ConfigurationSaver implements TabExecutor, CommandInter
             boolean water = BukkitUtil.isWater(biome);
             boolean claim = GPHook.isInClaim(result) != null;
             while ((water || claim) && attempts.size() < tries) {
-                result = DataUtil.getOrNull(pickLocationAsync(player, exclusion, maximum()), null);
+                result = DataUtil.getOrElse(pickLocationAsync(player, exclusion, maximum()), null);
                 if (result == null) continue;
 
                 biome = result.getBlock().getBiome();
@@ -166,7 +166,7 @@ public class Rtp extends ConfigurationSaver implements TabExecutor, CommandInter
             return result;
         }, Wild.executor());
 
-        final Location location = DataUtil.getOrNull(prereqs, null);
+        final Location location = DataUtil.getOrElse(prereqs, null);
         if (location == null) {
             TextUtil.sendMessage(player, "Made " + tries + " attempts to RTP. Failure.", "Locations: " + attempts);
             return new Trio<>(attempts, prereqs, null);
