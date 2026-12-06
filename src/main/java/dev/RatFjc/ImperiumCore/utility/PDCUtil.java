@@ -22,12 +22,10 @@ public class PDCUtil extends Utility {
      * @param <R> Any {@link PersistentDataHolder}
      * @param <P> A primary (usually primitive) type
      * @param <C> The value/output's type
-     * @return The specified container
      */
-    public static <R extends PersistentDataHolder, P, C> R set(R container, NamespacedKey key, PersistentDataType<P, C> type, C output) {
+    public static <R extends PersistentDataHolder, P, C> void set(R container, NamespacedKey key, PersistentDataType<P, C> type, C output) {
         PersistentDataContainer result = container.getPersistentDataContainer();
         result.set(key, type, output);
-        return container;
     }
 
     /**

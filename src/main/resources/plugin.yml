@@ -76,6 +76,9 @@ commands:
   region-info:
     description: Provides info about the current region
     usage: /region-info
+  upgrades:
+    description: Opens the upgrades menu
+    usage: /upgrades
 
 permissions:
   imperium.*:

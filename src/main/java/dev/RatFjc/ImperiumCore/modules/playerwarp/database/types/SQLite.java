@@ -6,8 +6,8 @@ import dev.RatFjc.ImperiumCore.modules.playerwarp.Warp;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.data.Cache;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.data.WarpType;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.data.WarpUser;
-import dev.RatFjc.ImperiumCore.modules.playerwarp.database.Database;
-import dev.RatFjc.ImperiumCore.extras.configure.HeadDatabase;
+import dev.RatFjc.ImperiumCore.modules.playerwarp.database.WarpDatabase;
+import dev.RatFjc.ImperiumCore.extras.configure.RootDatabase;
 import dev.RatFjc.ImperiumCore.utility.DataUtil;
 import dev.RatFjc.ImperiumCore.utility.LogUtil;
 import org.bukkit.Bukkit;
@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.logging.Level;
 
-public class SQLite implements Database, HeadDatabase {
+public class SQLite implements WarpDatabase {
 
     private final Cache<WarpUser> userCache = Cache.create();
     private final Cache<String> nameCache = Cache.create();
@@ -35,7 +35,7 @@ public class SQLite implements Database, HeadDatabase {
     }
 
     @Override
-    public void connection() {
+    public Connection connection() {
         String url = String.format("jdbc:sqlite:%s/warps.db", plugin.getDataFolder());
         try {
             this.connection = DriverManager.getConnection(url);
@@ -44,19 +44,7 @@ public class SQLite implements Database, HeadDatabase {
             dbLogErr(e);
             this.connection = null;
         }
-    }
-
-    @Override
-    public boolean isOpen() {
-        boolean open;
-        try {
-            if (connection == null) return false;
-            open = !connection.isClosed();
-        } catch (SQLException e) {
-            LogUtil.log("The database is closed!", new PlayerWarps(), Level.WARNING, false);
-            open = false;
-        }
-        return open;
+        return this.connection;
     }
 
     private void execute(String sql, Object... objects) {
@@ -76,7 +64,7 @@ public class SQLite implements Database, HeadDatabase {
      * they interact with player warps. They should be ignored entirely if possible.
      */
     @Override
-    public void initialize() {
+    public void populate() {
         if (!isOpen()) return;
         String warpTable = "CREATE TABLE IF NOT EXISTS warps (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +

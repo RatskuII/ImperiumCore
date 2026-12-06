@@ -6,7 +6,7 @@
 
     <groupId>dev.RatFjc</groupId>
     <artifactId>ImperiumCore</artifactId>
-    <version>0.16.22</version>
+    <version>0.17.13</version>
     <packaging>jar</packaging>
 
     <name>ImperiumCore</name>
@@ -168,9 +168,9 @@
         <dependency>
             <groupId>dev.Fjc</groupId>
             <artifactId>localDiff</artifactId>
-            <version>0.2.41</version>
+            <version>0.2.42</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}/depend/LocalDiff-0.2.41.jar</systemPath>
+            <systemPath>${project.basedir}/depend/LocalDiff-0.2.42.jar</systemPath>
         </dependency>
     </dependencies>
 </project>

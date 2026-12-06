@@ -33,7 +33,7 @@ public class PlayerWarps extends Module implements AsyncModule<ScheduledExecutor
     protected void load(ImperiumCore instance) {
         sqLite = new SQLite();
         sqLite.connection();
-        sqLite.initialize();
+        sqLite.populate();
         BukkitUtil.registerCommand(new PWCommand(), "pw");
 
         BukkitUtil.registerEvent(new WarpCreationListener());

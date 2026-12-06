@@ -1,7 +1,7 @@
 package dev.RatFjc.ImperiumCore.modules.friendsapi;
 
 import dev.RatFjc.ImperiumCore.Keys;
-import dev.RatFjc.ImperiumCore.modules.friendsapi.data.ListType;
+import dev.RatFjc.ImperiumCore.extras.configure.ListType;
 import dev.RatFjc.ImperiumCore.utility.DataUtil;
 import io.papermc.paper.persistence.PersistentDataContainerView;
 import org.bukkit.Bukkit;

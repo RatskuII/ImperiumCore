@@ -52,6 +52,9 @@ public final class Keys extends Utility {
     // Keys related to ClaimFly
     public static final NamespacedKey FLYSTATE = new NamespacedKey(plugin, "fly-state");
 
+    // Keys related to Upgrades
+    public static final NamespacedKey UPGRADE = new NamespacedKey(plugin, "upgrade");
+
     // Key to toggle experimental features
     public static final NamespacedKey ALLOW_EXPERIMENTAL = new NamespacedKey(plugin, "allow_experimental");
 }

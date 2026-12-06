@@ -1,4 +1,4 @@
-package dev.RatFjc.ImperiumCore.modules.friendsapi.data;
+package dev.RatFjc.ImperiumCore.extras.configure;
 
 import dev.RatFjc.ImperiumCore.utility.DataUtil;
 import org.bukkit.persistence.ListPersistentDataType;

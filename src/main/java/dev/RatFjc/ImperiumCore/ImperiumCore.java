@@ -47,6 +47,7 @@ public final class ImperiumCore extends JavaPlugin {
     private LastDeath lastDeath;
     private ClaimFly claimFly;
     private Regions regions;
+    private Upgrades upgrades;
 
     @Override
     public void onEnable() {
@@ -72,6 +73,7 @@ public final class ImperiumCore extends JavaPlugin {
         load(lastDeath);
         load(claimFly);
         load(regions);
+        load(upgrades);
 
         BukkitUtil.registerCommand(new CoreReload(), "core-reload");
         BukkitUtil.registerCommand(new ToggleExperimentals(), "allow-experiments");
@@ -115,6 +117,7 @@ public final class ImperiumCore extends JavaPlugin {
         lastDeath = new LastDeath();
         claimFly = new ClaimFly();
         regions = new Regions();
+        upgrades = new Upgrades();
     }
 
     public void load(Module module) {
@@ -173,6 +176,7 @@ public final class ImperiumCore extends JavaPlugin {
         lastDeath = null;
         claimFly = null;
         regions = null;
+        upgrades = null;
 
     }
 }

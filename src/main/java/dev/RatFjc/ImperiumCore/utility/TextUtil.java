@@ -10,8 +10,10 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.ChatColor;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 
 public class TextUtil extends Utility {
 
@@ -50,6 +52,13 @@ public class TextUtil extends Utility {
                 .content(data)
                 .color(color)
                 .build();
+    }
+
+    public static List<Component> componentList(String... elements) {
+        return Arrays.stream(elements)
+                .filter(Objects::nonNull)
+                .map(TextUtil::legacyAmpersand)
+                .toList();
     }
 
     public static String fromComponent(Component component) {

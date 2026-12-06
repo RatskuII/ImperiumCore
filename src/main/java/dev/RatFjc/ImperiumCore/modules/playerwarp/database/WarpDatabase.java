@@ -1,5 +1,6 @@
 package dev.RatFjc.ImperiumCore.modules.playerwarp.database;
 
+import dev.RatFjc.ImperiumCore.extras.configure.RootDatabase;
 import dev.RatFjc.ImperiumCore.init.PlayerWarps;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.Rating;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.Warp;
@@ -14,7 +15,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.logging.Level;
 
-public interface Database {
+public interface WarpDatabase extends RootDatabase {
 
     // ** GET **;
 

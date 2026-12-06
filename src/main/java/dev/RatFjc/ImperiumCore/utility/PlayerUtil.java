@@ -25,4 +25,14 @@ public class PlayerUtil extends Utility {
     public static PersistentDataContainer container(Player player) {
         return player.getPersistentDataContainer();
     }
+
+    // Raw xp, NOT LEVELS!!
+    // bukkit is kinda weird
+    public static void setPlayerXP(Player player, int amount) {
+        player.setExp(0);
+        player.setLevel(0);
+        player.setTotalExperience(0);
+
+        player.giveExp(amount);
+    }
 }

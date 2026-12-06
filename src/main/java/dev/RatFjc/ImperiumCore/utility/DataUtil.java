@@ -4,7 +4,9 @@ import dev.RatFjc.ImperiumCore.extras.pairing.Pair;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Duration;
@@ -13,7 +15,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -203,6 +204,18 @@ public final class DataUtil {
             out = addToArray(out, element);
         }
         return out;
+    }
+
+    public static byte[] concatenate(byte[]... arrays) {
+        ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        for (byte[] array : arrays) {
+            try {
+                stream.write(array);
+            } catch (IOException e) {
+                LogUtil.log("Something went wrong while to output a byte stream: " + e.getMessage());
+            }
+        }
+        return stream.toByteArray();
     }
 
     /**
