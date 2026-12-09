@@ -73,9 +73,4 @@ public interface WarpDatabase extends RootDatabase {
     boolean update(Warp warp);
 
     void remove(Warp warp);
-
-    default void dbLogErr(Exception exception) {
-        LogUtil.log("Something went wrong while trying to access the database: " + exception, new PlayerWarps(), Level.SEVERE, false);
-        LogUtil.log(Arrays.toString(exception.getStackTrace()));
-    }
 }

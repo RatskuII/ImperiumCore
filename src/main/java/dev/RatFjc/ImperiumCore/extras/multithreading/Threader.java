@@ -15,7 +15,7 @@ public class Threader implements PluginProvider {
 
     private static final Executor corePool = Executors.newCachedThreadPool();
 
-    private static final Executor main = Bukkit.getScheduler().getMainThreadExecutor(plugin);
+    public static final Executor main = Bukkit.getScheduler().getMainThreadExecutor(plugin);
 
     /**
      * Guarantees that the provided action will run on the main thread.

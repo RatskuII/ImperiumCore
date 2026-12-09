@@ -6,6 +6,10 @@ package dev.RatFjc.ImperiumCore.extras.configure;
  */
 public abstract class AbstractBuilder<R> {
 
+    /**
+     * Represents the output of this builder.
+     * @return What have we built?
+     */
     protected abstract R out();
 
     protected R out(Object argument) {

@@ -1,6 +1,7 @@
 package dev.RatFjc.ImperiumCore.modules.friendsapi.requestsManager;
 
 import dev.RatFjc.ImperiumCore.extras.configure.CommandInterface;
+import dev.RatFjc.ImperiumCore.extras.multithreading.Threader;
 import dev.RatFjc.ImperiumCore.init.FriendsAPI;
 import dev.RatFjc.ImperiumCore.modules.friendsapi.Friend;
 import dev.RatFjc.ImperiumCore.modules.friendsapi.User;
@@ -46,7 +47,12 @@ public class FriendRequestCommand implements TabExecutor, CommandInterface {
             FriendRequest request = new FriendRequest(user.asPlayer(), requested.asPlayer());
             switch (operator) {
                 case "add" -> request.sendRequest();
-                case "remove" -> Friend.removeFriend(user, requested);
+                case "remove" -> Friend.removeFriend(user, requested).thenAcceptAsync(result -> {
+                    if (result) {
+                        TextUtil.sendMessage(user, "Removal successful.");
+                        TextUtil.sendMessage(requested, user.name() + " removed you from their friends list.");
+                    }
+                }, Threader.main);
                 default -> {
                     return badArguments(player, "/friend <add/remove> <user>");
                 }
@@ -73,7 +79,7 @@ public class FriendRequestCommand implements TabExecutor, CommandInterface {
                                 ))
                         .body(NamedTextColor.YELLOW)
                         .border('=', 14, 2, NamedTextColor.GOLD)
-                        .build(true);
+                        .out(true);
             } catch (IllegalAccessException e) {
                 TextUtil.sendMessage(player, "Something went wrong while trying to fetch the friend list.", "Check the logs for more information.");
                 LogUtil.log("Something went wrong while trying to fetch the friend list.", new FriendsAPI(), Level.SEVERE, false);

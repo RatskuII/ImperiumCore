@@ -85,8 +85,7 @@ public class RegionBuilder extends ConfigurationSaver implements Reloadable {
         config.set(path + "localDiffOffset", property.localDiffOffset());
         config.set(path + "acidity", property.acidity());
 
-        Boolean result = DataUtil.getOrElse(save(file, config, null), false);
-        return result != null && result ? Result.SUCCESS : Result.FAILURE;
+        return DataUtil.getOrElse(save(file, config, null), Result.PARTIAL);
     }
 
     /**

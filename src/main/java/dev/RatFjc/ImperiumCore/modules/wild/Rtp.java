@@ -16,6 +16,7 @@ import org.bukkit.block.Biome;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -29,7 +30,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CompletableFuture;
 
-public class Rtp extends ConfigurationSaver implements TabExecutor, CommandInterface, PluginProvider {
+public class Rtp extends ConfigurationSaver implements CommandExecutor, CommandInterface, PluginProvider {
 
     private static final File file = new File(plugin.getDataFolder(), "rtp.yml");
     private static final FileConfiguration config = build(file);
@@ -56,17 +57,12 @@ public class Rtp extends ConfigurationSaver implements TabExecutor, CommandInter
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
         if (!(sender instanceof Player player)) return playerOnly(sender);
-        if (args.length > 2) return badArguments(sender, "/rtp <ignoreExclusion>");
 
-        randomTeleport(player, false, 10);
+        randomTeleport(player, false, 10).third().thenAcceptAsync(result -> {
+            if (result) TextUtil.sendMessage(player, "Successfully teleported.");
+        });
 
         return true;
-    }
-
-    @Override
-    public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
-        if (args.length == 1) return List.of("ignoreExclusion");
-        return List.of();
     }
 
     public static double exclusion() {

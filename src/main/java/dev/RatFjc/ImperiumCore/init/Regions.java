@@ -1,10 +1,10 @@
 package dev.RatFjc.ImperiumCore.init;
 
 import dev.Fjc.localDiff.LocalDiff;
-import dev.RatFjc.ImperiumCore.DependentModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.DependentModule;
 import dev.RatFjc.ImperiumCore.ImperiumCore;
 import dev.RatFjc.ImperiumCore.Module;
-import dev.RatFjc.ImperiumCore.extras.multithreading.AsyncModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.AsyncModule;
 import dev.RatFjc.ImperiumCore.modules.regions.cmd.CurrentRegionCmd;
 import dev.RatFjc.ImperiumCore.modules.regions.config.RegionBuilder;
 import dev.RatFjc.ImperiumCore.modules.regions.listener.RegionTicker;

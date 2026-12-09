@@ -2,9 +2,11 @@ package dev.RatFjc.ImperiumCore;
 
 import dev.RatFjc.ImperiumCore.extras.cmds.CoreReload;
 import dev.RatFjc.ImperiumCore.extras.cmds.ToggleExperimentals;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.DatabaseModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.DependentModule;
 import dev.RatFjc.ImperiumCore.extras.listener.MMRestrictor;
 import dev.RatFjc.ImperiumCore.extras.listener.OnByDefault;
-import dev.RatFjc.ImperiumCore.extras.multithreading.AsyncModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.AsyncModule;
 import dev.RatFjc.ImperiumCore.init.*;
 import dev.RatFjc.ImperiumCore.modules.afk.conf.TimerConfiguration;
 import dev.RatFjc.ImperiumCore.modules.itemquests.file.QuestEntries;
@@ -16,6 +18,7 @@ import dev.RatFjc.ImperiumCore.modules.train.configuration.TrainDataSaver;
 import dev.RatFjc.ImperiumCore.modules.ultrabans.data.files.PunishmentSaver;
 import dev.RatFjc.ImperiumCore.modules.wild.Rtp;
 import dev.RatFjc.ImperiumCore.utility.BukkitUtil;
+import dev.RatFjc.ImperiumCore.utility.LogUtil;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
@@ -131,10 +134,17 @@ public final class ImperiumCore extends JavaPlugin {
         if (module instanceof DependentModule dependentModule) {
             dependentModule.verify(module);
         }
+        if (module instanceof DatabaseModule databaseModule) {
+            if (databaseModule.start()) LogUtil.log("Successfully started the necessary database.", module);
+        }
     }
 
     public void unload(Module module) {
         if (!module.enabled()) return;
+
+        if (module instanceof DatabaseModule databaseModule) {
+            databaseModule.stop();
+        }
         module.unload(instance);
     }
 

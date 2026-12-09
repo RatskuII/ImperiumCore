@@ -1,6 +1,6 @@
 package dev.RatFjc.ImperiumCore.init;
 
-import dev.RatFjc.ImperiumCore.DependentModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.DependentModule;
 import dev.RatFjc.ImperiumCore.ImperiumCore;
 import dev.RatFjc.ImperiumCore.Module;
 import io.lumine.mythic.bukkit.MythicBukkit;

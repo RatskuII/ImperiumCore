@@ -1,6 +1,8 @@
 package dev.RatFjc.ImperiumCore.modules.friendsapi.style;
 
+import dev.RatFjc.ImperiumCore.extras.configure.AbstractBuilder;
 import dev.RatFjc.ImperiumCore.modules.friendsapi.User;
+import dev.RatFjc.ImperiumCore.utility.DataUtil;
 import dev.RatFjc.ImperiumCore.utility.TextUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -12,6 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Represents a builder that can construct a friend list from a variety of valid {@link Component}. The list consists
@@ -20,7 +23,7 @@ import java.util.List;
  * be excluded and the resulting {@link Component} would still be valid.
  * @see #body(TextColor)
  */
-public class FriendTextList {
+public class FriendTextList extends AbstractBuilder<Component> {
 
     private User requester;
 
@@ -61,7 +64,9 @@ public class FriendTextList {
      */
     public FriendTextList body(TextColor bodyColor) throws IllegalAccessException {
         if (requester == null) throw new IllegalAccessException("This method shouldn't be called without a specified user.");
-        return body(requester.getFriends().stream()
+        List<UUID> friends = DataUtil.getOrElse(requester.getFriends(), List.of(), 3);
+        assert friends != null;
+        return body(friends.stream()
                 .map(Bukkit::getOfflinePlayer)
                 .map(OfflinePlayer::getName)
                 .toList(), bodyColor);
@@ -116,12 +121,17 @@ public class FriendTextList {
      * @param sendImmediately Whether this {@link Component} should be immediately messaged to the user
      * @return The resulting {@link Component}
      */
-    public final Component build(boolean sendImmediately) {
+    public final Component out(boolean sendImmediately) {
         if (result == null) result = Component.empty();
         if (sendImmediately && requester != null) {
             Player player = requester.asPlayer();
             if (player != null) TextUtil.sendMessage(player, result);
         }
         return result;
+    }
+
+    @Override
+    protected Component out() {
+        return out(true);
     }
 }

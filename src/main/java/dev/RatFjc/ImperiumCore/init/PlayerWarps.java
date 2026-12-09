@@ -2,9 +2,9 @@ package dev.RatFjc.ImperiumCore.init;
 
 import dev.RatFjc.ImperiumCore.ImperiumCore;
 import dev.RatFjc.ImperiumCore.Module;
-import dev.RatFjc.ImperiumCore.extras.multithreading.AsyncModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.AsyncModule;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.command.PWCommand;
-import dev.RatFjc.ImperiumCore.modules.playerwarp.database.types.SQLite;
+import dev.RatFjc.ImperiumCore.modules.playerwarp.database.types.SQLiteWarpDatabase;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.event.listener.WarpCreationListener;
 import dev.RatFjc.ImperiumCore.utility.BukkitUtil;
 
@@ -17,7 +17,7 @@ public class PlayerWarps extends Module implements AsyncModule<ScheduledExecutor
 
     private static final ScheduledExecutorService EXECUTOR = Executors.newSingleThreadScheduledExecutor();
 
-    public static SQLite sqLite;
+    public static SQLiteWarpDatabase sqLite;
 
     @Override
     public String name() {
@@ -31,7 +31,7 @@ public class PlayerWarps extends Module implements AsyncModule<ScheduledExecutor
 
     @Override
     protected void load(ImperiumCore instance) {
-        sqLite = new SQLite();
+        sqLite = new SQLiteWarpDatabase();
         sqLite.connection();
         sqLite.populate();
         BukkitUtil.registerCommand(new PWCommand(), "pw");

@@ -9,6 +9,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
+import java.util.function.Supplier;
 import java.util.logging.Level;
 
 /**
@@ -28,6 +29,18 @@ public abstract class ConfigurationSaver implements PluginProvider {
      * What should the plugin do?
      */
     protected abstract void set();
+
+    /**
+     * Some configurations need to have default values initialized, but we also don't want to overwrite user
+     * changes. Not all implementations of {@link ConfigurationSaver} will need to override this method. In such cases,
+     * calling it anyway will return null.
+     * @return The result of this operation, where SUCCESS indicates no value was previously set and a new one was
+     * initialized, PARTIAL indicates a value was already present and no further actions were taken, and FAILURE if
+     * there's something wrong with the configuration or the operation fails somehow
+     */
+    protected Result defaults() {
+        return null;
+    }
 
     /**
      * Sets up the file to allow read/writes.
@@ -70,7 +83,7 @@ public abstract class ConfigurationSaver implements PluginProvider {
      * @param executor An optional executor for async operation, or null to use any available thread
      * @return A successful future where the config is saved, or a failed future if something went wrong.
      */
-    protected static CompletableFuture<Boolean> save(File file, FileConfiguration fileConfiguration, Executor executor) {
+    protected static CompletableFuture<Result> save(File file, FileConfiguration fileConfiguration, Executor executor) {
         if (file == null || fileConfiguration == null) return nullFail("File or configuration is missing or corrupt.");
         if (executor == null) {
             return CompletableFuture.supplyAsync(() -> {
@@ -79,9 +92,9 @@ public abstract class ConfigurationSaver implements PluginProvider {
                 } catch (IOException e) {
                     LogUtil.log("Something went wrong while trying to save a file.", null, Level.SEVERE, false);
                     LogUtil.log(e.getMessage());
-                    return false;
+                    return Result.FAILURE;
                 }
-                return true;
+                return Result.SUCCESS;
             });
         }
         return CompletableFuture.supplyAsync(() -> {
@@ -90,9 +103,9 @@ public abstract class ConfigurationSaver implements PluginProvider {
             } catch (IOException e) {
                 LogUtil.log("Something went wrong while trying to save a file.", null, Level.SEVERE, false);
                 LogUtil.log(e.getMessage());
-                return false;
+                return Result.FAILURE;
             }
-            return true;
+            return Result.SUCCESS;
         }, executor);
     }
 

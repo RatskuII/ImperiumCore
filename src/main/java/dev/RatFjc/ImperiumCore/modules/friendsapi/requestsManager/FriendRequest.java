@@ -2,7 +2,9 @@ package dev.RatFjc.ImperiumCore.modules.friendsapi.requestsManager;
 
 import dev.RatFjc.ImperiumCore.Keys;
 import dev.RatFjc.ImperiumCore.PluginProvider;
+import dev.RatFjc.ImperiumCore.extras.multithreading.Threader;
 import dev.RatFjc.ImperiumCore.extras.pairing.Pair;
+import dev.RatFjc.ImperiumCore.init.FriendsAPI;
 import dev.RatFjc.ImperiumCore.modules.friendsapi.Friend;
 import dev.RatFjc.ImperiumCore.modules.friendsapi.User;
 import dev.RatFjc.ImperiumCore.utility.PDCUtil;
@@ -100,9 +102,12 @@ public class FriendRequest implements PluginProvider {
         switch (result) {
             case ACCEPTED -> {
                 atomicResult.set(Result.ACCEPTED);
-                TextUtil.sendMessage(sender, receiver.getName() + " has accepted your friend request.");
-                TextUtil.sendMessage(receiver, "You have accepted the friend request from " + sender.getName() + ".");
-                Friend.addFriend(s, r);
+                Friend.addFriend(s, r).thenAcceptAsync(bool -> {
+                    if (bool) {
+                        TextUtil.sendMessage(sender, receiver.getName() + " has accepted your friend request.");
+                        TextUtil.sendMessage(receiver, "You have accepted the friend request from " + sender.getName() + ".");
+                    }
+                }, Threader.main);
             }
             case REJECTED -> {
                 atomicResult.set(Result.REJECTED);

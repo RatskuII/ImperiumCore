@@ -1,7 +1,7 @@
 package dev.RatFjc.ImperiumCore.init;
 
 import com.comphenix.protocol.ProtocolLib;
-import dev.RatFjc.ImperiumCore.DependentModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.DependentModule;
 import dev.RatFjc.ImperiumCore.ImperiumCore;
 import dev.RatFjc.ImperiumCore.Module;
 import dev.RatFjc.ImperiumCore.modules.afk.conf.TimerConfiguration;

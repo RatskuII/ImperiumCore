@@ -1,6 +1,6 @@
 package dev.RatFjc.ImperiumCore.extras.multithreading.events;
 
-import dev.RatFjc.ImperiumCore.extras.multithreading.AsyncModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.AsyncModule;
 import org.bukkit.event.Event;
 import org.bukkit.event.Listener;
 

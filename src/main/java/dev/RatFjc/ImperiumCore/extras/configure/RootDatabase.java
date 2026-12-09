@@ -21,6 +21,7 @@ public interface RootDatabase extends PluginProvider {
 
     /**
      * Initializes the connection, whether it be remote or local.
+     * @return The initialized {@link Connection} instance
      */
     Connection connection();
 
@@ -36,16 +37,20 @@ public interface RootDatabase extends PluginProvider {
 
     /**
      * Checks whether this connection is open.
-     * @return
+     * @return True if the connection is open, false otherwise
      */
     default boolean isOpen() {
         boolean open = false;
-        try {
-            if (connection() == null) return false;
-            open = !connection().isClosed();
+        try (Connection connection = connection()) {
+            if (connection == null) return false;
+            open = !connection.isClosed();
         } catch (SQLException e) {
             LogUtil.log("The database is closed!", new PlayerWarps(), Level.WARNING, false);
         }
         return open;
+    }
+
+    default void error(Exception exception) {
+        LogUtil.log("Something went wrong while attempting an operation in a database: " + exception);
     }
 }

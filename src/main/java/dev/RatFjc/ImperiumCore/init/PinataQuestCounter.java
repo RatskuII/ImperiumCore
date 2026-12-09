@@ -2,7 +2,7 @@ package dev.RatFjc.ImperiumCore.init;
 
 import dev.RatFjc.ImperiumCore.ImperiumCore;
 import dev.RatFjc.ImperiumCore.Module;
-import dev.RatFjc.ImperiumCore.extras.multithreading.AsyncModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.AsyncModule;
 import dev.RatFjc.ImperiumCore.modules.pinatacounter.Counter;
 import dev.RatFjc.ImperiumCore.modules.pinatacounter.CounterSaver;
 import dev.RatFjc.ImperiumCore.utility.BukkitUtil;

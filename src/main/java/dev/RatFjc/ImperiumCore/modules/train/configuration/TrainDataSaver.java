@@ -2,6 +2,7 @@ package dev.RatFjc.ImperiumCore.modules.train.configuration;
 
 import dev.RatFjc.ImperiumCore.ConfigurationSaver;
 import dev.RatFjc.ImperiumCore.extras.configure.Reloadable;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -24,9 +25,20 @@ public class TrainDataSaver extends ConfigurationSaver implements Reloadable {
             return;
         }
 
-        fileConfiguration.set("killskeleton", false);
+        defaults();
 
         save(file, fileConfiguration, null);
+    }
+
+    @Override
+    public Result defaults() {
+        if (fileConfiguration == null) return Result.FAILURE;
+
+        ConfigurationSection validate = fileConfiguration.getConfigurationSection("killskeleton");
+        if (validate != null) return Result.PARTIAL;
+
+        fileConfiguration.set("killskeleton", false);
+        return Result.SUCCESS;
     }
 
     @Override

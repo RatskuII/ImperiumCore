@@ -1,4 +1,4 @@
-package dev.RatFjc.ImperiumCore.extras.multithreading;
+package dev.RatFjc.ImperiumCore.extras.configure.mod;
 
 import dev.RatFjc.ImperiumCore.Module;
 import dev.RatFjc.ImperiumCore.utility.LogUtil;

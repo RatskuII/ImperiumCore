@@ -1,5 +1,6 @@
-package dev.RatFjc.ImperiumCore;
+package dev.RatFjc.ImperiumCore.extras.configure.mod;
 
+import dev.RatFjc.ImperiumCore.Module;
 import dev.RatFjc.ImperiumCore.utility.LogUtil;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.Nullable;

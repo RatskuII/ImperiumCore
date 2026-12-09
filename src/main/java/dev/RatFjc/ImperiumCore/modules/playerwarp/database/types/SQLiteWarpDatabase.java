@@ -7,7 +7,6 @@ import dev.RatFjc.ImperiumCore.modules.playerwarp.data.Cache;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.data.WarpType;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.data.WarpUser;
 import dev.RatFjc.ImperiumCore.modules.playerwarp.database.WarpDatabase;
-import dev.RatFjc.ImperiumCore.extras.configure.RootDatabase;
 import dev.RatFjc.ImperiumCore.utility.DataUtil;
 import dev.RatFjc.ImperiumCore.utility.LogUtil;
 import org.bukkit.Bukkit;
@@ -22,7 +21,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.logging.Level;
 
-public class SQLite implements WarpDatabase {
+public class SQLiteWarpDatabase implements WarpDatabase {
 
     private final Cache<WarpUser> userCache = Cache.create();
     private final Cache<String> nameCache = Cache.create();
@@ -41,7 +40,7 @@ public class SQLite implements WarpDatabase {
             this.connection = DriverManager.getConnection(url);
             LogUtil.log("Successfully started a new local connection", new PlayerWarps(), Level.INFO, true);
         } catch (SQLException e) {
-            dbLogErr(e);
+            error(e);
             this.connection = null;
         }
         return this.connection;
@@ -54,7 +53,7 @@ public class SQLite implements WarpDatabase {
             for (Object object : objects) stmt.setObject(i++, object);
             stmt.executeUpdate(sql);
         } catch (SQLException e) {
-            dbLogErr(e);
+            error(e);
         }
     }
 
@@ -86,7 +85,7 @@ public class SQLite implements WarpDatabase {
             int updates = stmt.getUpdateCount();
             LogUtil.log("Table was created with " + updates + " elements affected.");
         } catch (SQLException e) {
-            dbLogErr(e);
+            error(e);
         }
         String userTable = "CREATE TABLE IF NOT EXISTS users (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
@@ -97,7 +96,7 @@ public class SQLite implements WarpDatabase {
         try (PreparedStatement stmt = connection.prepareStatement(userTable)) {
             stmt.execute();
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
     }
 
@@ -108,7 +107,7 @@ public class SQLite implements WarpDatabase {
             connection.close();
             LogUtil.log("Local database connection closed.", new PlayerWarps(), Level.INFO, true);
         } catch (SQLException e) {
-            dbLogErr(e);
+            error(e);
         }
     }
 
@@ -142,7 +141,7 @@ public class SQLite implements WarpDatabase {
                 return new Warp(owner, resultingLocation, name, description, warpType, warpID);
             }
         } catch (SQLException e) {
-            dbLogErr(e);
+            error(e);
         }
         return null;
     }
@@ -160,7 +159,7 @@ public class SQLite implements WarpDatabase {
             ResultSet resultSet = stmt.executeQuery();
             if (resultSet.next()) return new WarpUser(resultSet.getString("userID"));
         } catch (SQLException e) {
-            dbLogErr(e);
+            error(e);
         }
         return null;
     }
@@ -189,7 +188,7 @@ public class SQLite implements WarpDatabase {
                 return new Location(world, x, y, z, yaw, pitch);
             }
         } catch (SQLException e) {
-            dbLogErr(e);
+            error(e);
             return null;
         }
         return null;
@@ -211,7 +210,7 @@ public class SQLite implements WarpDatabase {
                 return resultSet.getString("name");
             }
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
         return null;
     }
@@ -225,7 +224,7 @@ public class SQLite implements WarpDatabase {
             ResultSet resultSet = stmt.executeQuery();
             if (resultSet.next()) return resultSet.getString("description");
         } catch (SQLException e) {
-            dbLogErr(e);
+            error(e);
         }
         return null;
     }
@@ -239,7 +238,7 @@ public class SQLite implements WarpDatabase {
             ResultSet resultSet = stmt.executeQuery();
             if (resultSet.next()) return WarpType.get(resultSet.getString("type"));
         } catch (SQLException e) {
-            dbLogErr(e);
+            error(e);
         }
         return null;
     }
@@ -271,7 +270,7 @@ public class SQLite implements WarpDatabase {
                 warps.add(result);
             }
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
         return warps;
     }
@@ -296,7 +295,7 @@ public class SQLite implements WarpDatabase {
                 warps.add(warp);
             }
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
         return warps;
     }
@@ -312,7 +311,7 @@ public class SQLite implements WarpDatabase {
 
             userCache.update(warpID, owner);
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
     }
 
@@ -344,7 +343,7 @@ public class SQLite implements WarpDatabase {
 
             stmt.executeUpdate();
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
     }
 
@@ -358,7 +357,7 @@ public class SQLite implements WarpDatabase {
             stmt.executeUpdate();
             nameCache.update(warpID, name);
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
     }
 
@@ -371,7 +370,7 @@ public class SQLite implements WarpDatabase {
             stmt.setString(2, warpID.toString());
             stmt.executeUpdate();
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
     }
 
@@ -384,7 +383,7 @@ public class SQLite implements WarpDatabase {
             stmt.setString(2, warpID.toString());
             stmt.executeUpdate();
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
     }
 
@@ -421,7 +420,7 @@ public class SQLite implements WarpDatabase {
             LogUtil.log("Actions completed: " + updates, new PlayerWarps(), Level.INFO, true);
             return updates > 0;
         } catch (Exception exception) {
-            dbLogErr(exception);
+            error(exception);
         }
         return false;
     }
@@ -464,7 +463,7 @@ public class SQLite implements WarpDatabase {
             LogUtil.log("Successfully saved warp " + warp.name() + " to the database.", new PlayerWarps(), Level.INFO, true);
             return updates > 0;
         } catch (Exception exception) {
-            dbLogErr(exception);
+            error(exception);
         }
         return false;
     }
@@ -482,7 +481,7 @@ public class SQLite implements WarpDatabase {
             LogUtil.log("Deletion occurred, " + updates + " rows affected.", new PlayerWarps(), Level.INFO, true);
 
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
     }
 
@@ -500,7 +499,7 @@ public class SQLite implements WarpDatabase {
             LogUtil.log("WarpUser save successful: " + updates + " rows affected.");
             return updates > 0;
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
         return false;
     }
@@ -519,7 +518,7 @@ public class SQLite implements WarpDatabase {
                 return warpUser;
             }
         } catch (SQLException exception) {
-            dbLogErr(exception);
+            error(exception);
         }
         return null;
     }

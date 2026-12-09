@@ -2,7 +2,7 @@ package dev.RatFjc.ImperiumCore.init;
 
 import dev.RatFjc.ImperiumCore.ImperiumCore;
 import dev.RatFjc.ImperiumCore.Module;
-import dev.RatFjc.ImperiumCore.extras.multithreading.AsyncModule;
+import dev.RatFjc.ImperiumCore.extras.configure.mod.AsyncModule;
 import dev.RatFjc.ImperiumCore.modules.ultrabans.command.BanCommand;
 import dev.RatFjc.ImperiumCore.modules.ultrabans.event.listener.BanEnforcer;
 import dev.RatFjc.ImperiumCore.modules.ultrabans.event.listener.MuteEnforcer;
